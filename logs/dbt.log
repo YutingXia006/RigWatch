@@ -1,0 +1,117 @@
+[0m06:59:18.304415 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F592345550>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F5931001D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F595D43EF0>]}
+
+
+============================== 06:59:18.307414 | ed3b94a4-7857-4dc6-9c6b-2e4e4fafd157 ==============================
+[0m06:59:18.307414 [info ] [MainThread]: Running with dbt=1.12.0-b1
+[0m06:59:18.308413 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\gin_t\\.dbt', 'invocation_command': 'dbt init dataflow_dbt', 'use_colors': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m06:59:18.320615 [debug] [MainThread]: Starter project path: C:\Users\gin_t\Desktop\WorkSpace\DataFlow\venv\Lib\site-packages\dbt\include\starter_project
+[0m06:59:18.336631 [info ] [MainThread]: Setting up your profile.
+[0m06:59:39.817068 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+
+[0m06:59:39.833608 [error] [MainThread]: Traceback (most recent call last):
+  File "C:\Users\gin_t\Desktop\WorkSpace\DataFlow\venv\Lib\site-packages\dbt\cli\requires.py", line 184, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gin_t\Desktop\WorkSpace\DataFlow\venv\Lib\site-packages\dbt\cli\requires.py", line 130, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gin_t\Desktop\WorkSpace\DataFlow\venv\Lib\site-packages\dbt\cli\main.py", line 499, in init
+    results = task.run()
+              ^^^^^^^^^^
+  File "C:\Users\gin_t\Desktop\WorkSpace\DataFlow\venv\Lib\site-packages\dbt\task\init.py", line 360, in run
+    self.setup_profile(profile_name)
+  File "C:\Users\gin_t\Desktop\WorkSpace\DataFlow\venv\Lib\site-packages\dbt\task\init.py", line 264, in setup_profile
+    self.create_profile_from_target(adapter, profile_name=profile_name)
+  File "C:\Users\gin_t\Desktop\WorkSpace\DataFlow\venv\Lib\site-packages\dbt\task\init.py", line 181, in create_profile_from_target
+    self.create_profile_from_profile_template(profile_template, profile_name)
+  File "C:\Users\gin_t\Desktop\WorkSpace\DataFlow\venv\Lib\site-packages\dbt\task\init.py", line 165, in create_profile_from_profile_template
+    target = self.generate_target_from_input(prompts, initial_target)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gin_t\Desktop\WorkSpace\DataFlow\venv\Lib\site-packages\dbt\task\init.py", line 131, in generate_target_from_input
+    target[key] = click.prompt(
+                  ^^^^^^^^^^^^^
+  File "C:\Users\gin_t\Desktop\WorkSpace\DataFlow\venv\Lib\site-packages\click\termui.py", line 218, in prompt
+    value = prompt_func(prompt)
+            ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gin_t\Desktop\WorkSpace\DataFlow\venv\Lib\site-packages\click\termui.py", line 201, in prompt_func
+    raise Abort() from None
+click.exceptions.Abort
+
+[0m06:59:39.834609 [debug] [MainThread]: Command `dbt init` failed at 06:59:39.834609 after 21.62 seconds
+[0m06:59:39.835609 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F595B8E600>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F59745E750>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F5974061E0>]}
+[0m06:59:39.835609 [debug] [MainThread]: Flushing usage events
+[0m06:59:40.634169 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m07:00:01.272866 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002E425923FE0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002E42817CAA0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002E42817EF60>]}
+
+
+============================== 07:00:01.275866 | ef295adb-adb8-4bda-91ca-27f492eee540 ==============================
+[0m07:00:01.275866 [info ] [MainThread]: Running with dbt=1.12.0-b1
+[0m07:00:01.275866 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\gin_t\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt init dataflow_dbt', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m07:00:01.288618 [debug] [MainThread]: Starter project path: C:\Users\gin_t\Desktop\WorkSpace\DataFlow\venv\Lib\site-packages\dbt\include\starter_project
+[0m07:00:01.298616 [info ] [MainThread]: Setting up your profile.
+[0m07:00:05.008076 [info ] [MainThread]: Running dbt debug to validate the project...
+[0m07:00:05.009074 [info ] [MainThread]: dbt version: 1.12.0-b1
+[0m07:00:05.009074 [info ] [MainThread]: python version: 3.12.0
+[0m07:00:05.009074 [info ] [MainThread]: python path: C:\Users\gin_t\Desktop\WorkSpace\DataFlow\venv\Scripts\python.exe
+[0m07:00:05.010075 [info ] [MainThread]: os info: Windows-11-10.0.26200-SP0
+[0m07:00:05.055075 [info ] [MainThread]: Using profiles dir at C:\Users\gin_t\.dbt
+[0m07:00:05.056161 [info ] [MainThread]: Using profiles.yml file at C:\Users\gin_t\.dbt\profiles.yml
+[0m07:00:05.056161 [info ] [MainThread]: Using dbt_project.yml file at C:\Users\gin_t\Desktop\WorkSpace\DataFlow\dataflow_dbt\dbt_project.yml
+[0m07:00:05.057074 [info ] [MainThread]: adapter type: postgres
+[0m07:00:05.057074 [info ] [MainThread]: adapter version: 1.10.0
+[0m07:00:05.130942 [info ] [MainThread]: Configuration:
+[0m07:00:05.131942 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m07:00:05.131942 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m07:00:05.131942 [info ] [MainThread]: Required dependencies:
+[0m07:00:05.132941 [debug] [MainThread]: Executing "git --help"
+[0m07:00:05.160940 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]\n           [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]\n           [--super-prefix=<path>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m07:00:05.160940 [debug] [MainThread]: STDERR: "b''"
+[0m07:00:05.161941 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m07:00:05.161941 [info ] [MainThread]: Connection:
+[0m07:00:05.161941 [info ] [MainThread]:   host: portfolio-db.ctg4s6gqcy01.eu-central-1.rds.amazonaws.com
+[0m07:00:05.162941 [info ] [MainThread]:   port: 5432
+[0m07:00:05.162941 [info ] [MainThread]:   user: adminuser
+[0m07:00:05.162941 [info ] [MainThread]:   database: portfoliodb
+[0m07:00:05.162941 [info ] [MainThread]:   schema: public
+[0m07:00:05.163941 [info ] [MainThread]:   connect_timeout: 10
+[0m07:00:05.163941 [info ] [MainThread]:   role: None
+[0m07:00:05.163941 [info ] [MainThread]:   search_path: None
+[0m07:00:05.163941 [info ] [MainThread]:   keepalives_idle: 0
+[0m07:00:05.163941 [info ] [MainThread]:   sslmode: None
+[0m07:00:05.164941 [info ] [MainThread]:   sslcert: None
+[0m07:00:05.164941 [info ] [MainThread]:   sslkey: None
+[0m07:00:05.164941 [info ] [MainThread]:   sslrootcert: None
+[0m07:00:05.164941 [info ] [MainThread]:   application_name: dbt
+[0m07:00:05.165941 [info ] [MainThread]:   retries: 1
+[0m07:00:05.165941 [info ] [MainThread]: Registered adapter: postgres=1.10.0
+[0m07:00:05.287160 [debug] [MainThread]: Acquiring new postgres connection 'debug'
+[0m07:00:05.316200 [debug] [MainThread]: Using postgres connection "debug"
+[0m07:00:05.316200 [debug] [MainThread]: On debug: select 1 as id
+[0m07:00:05.316200 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m07:00:05.627795 [debug] [MainThread]: SQL status: SELECT 1 in 0.311 seconds
+[0m07:00:05.628796 [debug] [MainThread]: On debug: Close
+[0m07:00:05.628796 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m07:00:05.629795 [info ] [MainThread]: [32mAll checks passed![0m
+[0m07:00:05.629795 [info ] [MainThread]: Your new dbt project "dataflow_dbt" was created!
+Initialized new project in C:\Users\gin_t\Desktop\WorkSpace\DataFlow\dataflow_dbt\dataflow_dbt
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m07:00:05.630795 [debug] [MainThread]: Command `dbt init` succeeded at 07:00:05.630795 after 4.45 seconds
+[0m07:00:05.630795 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m07:00:05.630795 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002E427C34110>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002E428A1DFA0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002E428DB8BC0>]}
+[0m07:00:05.631795 [debug] [MainThread]: Flushing usage events
+[0m07:00:06.177118 [debug] [MainThread]: An error was encountered while trying to flush usage events

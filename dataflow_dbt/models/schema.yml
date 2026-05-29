@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_sensor_data
+    description: "Bereinigte BattleMachine Hardware-Sensordaten"
+    columns:
+      - name: timestamp
+        data_tests:
+          - not_null
+      - name: cpu_package_temp
+        data_tests:
+          - not_null
+      - name: gpu_temperature
+        data_tests:
+          - not_null
+      - name: physical_memory_load
+        data_tests:
+          - not_null
+
+  - name: avg_sensor_data
+    description: "Durchschnittliche Hardware-Metriken pro Minute"
+    columns:
+      - name: minute
+        data_tests:
+          - not_null
+      - name: avg_cpu_temp
+        data_tests:
+          - not_null
+      - name: avg_gpu_temp
+        data_tests:
+          - not_null

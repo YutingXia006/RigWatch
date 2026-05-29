@@ -1,5 +1,7 @@
 # Secrets
 .env
+*.pem
+*accessKeys.csv
 terraform.tfvars
 terraform-aws/.terraform/
 terraform-aws/*.tfstate
@@ -14,3 +16,7 @@ __pycache__/
 dataflow_dbt/target/
 dataflow_dbt/logs/
 dataflow_dbt/.user.yml
+
+# my shenanigans
+tryout.py
+
