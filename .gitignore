@@ -1,0 +1,16 @@
+# Secrets
+.env
+terraform.tfvars
+terraform-aws/.terraform/
+terraform-aws/*.tfstate
+terraform-aws/*.tfstate.backup
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# dbt
+dataflow_dbt/target/
+dataflow_dbt/logs/
+dataflow_dbt/.user.yml
