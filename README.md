@@ -6,29 +6,7 @@ Real-time hardware monitoring pipeline for a personal gaming PC (i9-12900K, RX69
 
 ## Architecture
 
-```text
-HWiNFO64 (Shared Memory)
-        ↓
-  producer.py (Python)
-        ↓
-   Apache Kafka
-        ↓
-  Spark Streaming
-        ↓
- PostgreSQL (AWS RDS)
-        ↓
-       dbt
-        ↓
-  stg_sensor_data → avg_sensor_data
-        ↓
-  IsolationForest Model (MLflow)
-        ↓
-  FastAPI (Model Serving)
-        ↓
-  Kubernetes (minikube)
-        ↓
-  Prometheus + Grafana (Monitoring)
-```
+![RigWatch Architecture](./docs/rigwatch_architecture.svg)
 
 ---
 
@@ -46,7 +24,7 @@ HWiNFO64 (Shared Memory)
 | Model Serving  | FastAPI, uvicorn                       |
 | Orchestration  | Kubernetes (minikube)                  |
 | Monitoring     | Prometheus, Grafana                    |
-| CI/CD          | GitHub Actions (coming)                |
+| CI/CD          | GitHub Actions                         |
 
 ---
 
@@ -110,9 +88,12 @@ RigWatch/
 
 - Docker Desktop
 - Terraform
-- Python 3.8+
+- Python 3.11+
 - HWiNFO64 with Shared Memory Support enabled
 - AWS account
+- minikube
+- kubectl
+- Helm
 
 ### 1. Start AWS Infrastructure
 
@@ -164,7 +145,10 @@ dbt test
 
 ```powershell
 cd mlops
+# Terminal 1
 mlflow server --host 0.0.0.0 --port 5000
+
+# Terminal 2
 python rigwatch_ml/train.py
 ```
 
@@ -189,16 +173,44 @@ minikube service rigwatch-api --url
 
 ### 10. Start Monitoring (Prometheus + Grafana)
 
+Install kube-prometheus-stack via Helm (first time only):
+
+```powershell
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo update
+helm install monitoring prometheus-community/kube-prometheus-stack --namespace monitoring --create-namespace
+```
+
+Configure Prometheus to scrape the FastAPI metrics (first time only):
+
+```powershell
+kubectl create secret generic rigwatch-scrape-config -n monitoring --from-literal=config.yaml="
+- job_name: rigwatch-api
+  static_configs:
+  - targets: ['<pod-ip>:8000']
+  metrics_path: /metrics
+  scrape_interval: 15s
+"
+kubectl patch prometheus monitoring-kube-prometheus-prometheus -n monitoring --type=merge -p '{\"spec\":{\"additionalScrapeConfigs\":{\"name\":\"rigwatch-scrape-config\",\"key\":\"config.yaml\"}}}'
+```
+
+Get pod IP:
+
+```powershell
+kubectl get endpoints rigwatch-api -n default
+```
+
+Start port-forwards (each in a separate terminal):
+
 ```powershell
 kubectl --namespace monitoring port-forward svc/monitoring-grafana 3000:80 -n monitoring
 ```
-
-Grafana available at `http://localhost:3000` (admin / see secret)
 
 ```powershell
 kubectl --namespace monitoring port-forward svc/monitoring-kube-prometheus-prometheus 9090:9090
 ```
 
+Grafana available at `http://localhost:3000` (admin / see secret)
 Prometheus available at `http://localhost:9090`
 
 ### Stop Everything
@@ -235,5 +247,5 @@ minikube stop
 - [x] Phase 1 — AWS infrastructure (EC2, S3, RDS, IAM, Terraform)
 - [x] Phase 2 — Streaming pipeline (Kafka, Spark, PostgreSQL, dbt)
 - [x] Phase 3 — MLOps (IsolationForest anomaly detection, FastAPI model serving, MLflow Model Registry, Kubernetes, Prometheus + Grafana)
-- [ ] Phase 3 — GitHub Actions CI/CD (coming)
-- [ ] Phase 4 — Demo dashboard (Streamlit) and full documentation
+- [x] Phase 3 — GitHub Actions CI/CD (coming)
+- [x] Phase 4 — Full documentation
