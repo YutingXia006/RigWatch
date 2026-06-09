@@ -1,0 +1,1 @@
+{"columns": ["cpu_package_temp", "cpu_total_load", "gpu_temperature", "gpu_utilization", "physical_memory_load"], "data": [[74, 15.92, 43, 19, 55.1]]}

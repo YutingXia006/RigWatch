@@ -20,23 +20,33 @@ HWiNFO64 (Shared Memory)
        dbt
         ↓
   stg_sensor_data → avg_sensor_data
+        ↓
+  IsolationForest Model (MLflow)
+        ↓
+  FastAPI (Model Serving)
+        ↓
+  Kubernetes (minikube)
+        ↓
+  Prometheus + Grafana (Monitoring)
 ```
-
-> Phase 3 (coming): dbt → IsolationForest Model → FastAPI → Kubernetes → Grafana
 
 ---
 
 ## Stack
 
-| Layer          | Technology                                                       |
-| -------------- | ---------------------------------------------------------------- |
-| Data Source    | HWiNFO64 Shared Memory                                           |
-| Streaming      | Apache Kafka, Apache Spark Streaming                             |
-| Storage        | PostgreSQL on AWS RDS                                            |
-| Transformation | dbt                                                              |
-| Infrastructure | Terraform, Docker, Docker Compose                                |
-| Cloud          | AWS (RDS, S3, IAM)                                               |
-| Coming         | Kubernetes, FastAPI, MLflow, Prometheus, Grafana, GitHub Actions |
+| Layer          | Technology                             |
+| -------------- | -------------------------------------- |
+| Data Source    | HWiNFO64 Shared Memory                 |
+| Streaming      | Apache Kafka, Apache Spark Streaming   |
+| Storage        | PostgreSQL on AWS RDS                  |
+| Transformation | dbt                                    |
+| Infrastructure | Terraform, Docker, Docker Compose      |
+| Cloud          | AWS (RDS, S3, IAM)                     |
+| MLOps          | MLflow, IsolationForest (scikit-learn) |
+| Model Serving  | FastAPI, uvicorn                       |
+| Orchestration  | Kubernetes (minikube)                  |
+| Monitoring     | Prometheus, Grafana                    |
+| CI/CD          | GitHub Actions (coming)                |
 
 ---
 
@@ -71,6 +81,25 @@ RigWatch/
       stg_sensor_data.sql     # Cleans raw sensor data
       avg_sensor_data.sql     # Aggregates per minute
       schema.yml              # dbt tests and docs
+  mlops/
+    rigwatch_ml/
+      __init__.py             # Python package
+      features.py             # Feature names and constants
+      train.py                # IsolationForest training + MLflow logging
+      predict.py              # Prediction logic
+    api/
+      main.py                 # FastAPI app
+      requirements.txt        # API dependencies
+    models/
+      isolation_forest.pkl    # Trained model
+      model_meta.json         # Model metadata
+    data/
+      sensor_data.csv         # Training data (2000 rows)
+    k8s/
+      deployment.yml          # Kubernetes Deployment
+      service.yaml            # Kubernetes Service
+      servicemonitor.yaml     # Prometheus ServiceMonitor
+    Dockerfile                # API container image
 ```
 
 ---
@@ -131,14 +160,62 @@ dbt run
 dbt test
 ```
 
+### 7. Train Anomaly Detection Model
+
+```powershell
+cd mlops
+mlflow server --host 0.0.0.0 --port 5000
+python rigwatch_ml/train.py
+```
+
+### 8. Start FastAPI (local)
+
+```powershell
+uvicorn api.main:app --reload --port 8000
+```
+
+API docs available at `http://localhost:8000/docs`
+
+### 9. Deploy to Kubernetes
+
+```powershell
+minikube start
+minikube docker-env --shell powershell | Invoke-Expression
+docker build -t rigwatch-api:latest .
+kubectl apply -f k8s/deployment.yml
+kubectl apply -f k8s/service.yaml
+minikube service rigwatch-api --url
+```
+
+### 10. Start Monitoring (Prometheus + Grafana)
+
+```powershell
+kubectl --namespace monitoring port-forward svc/monitoring-grafana 3000:80 -n monitoring
+```
+
+Grafana available at `http://localhost:3000` (admin / see secret)
+
+```powershell
+kubectl --namespace monitoring port-forward svc/monitoring-kube-prometheus-prometheus 9090:9090
+```
+
+Prometheus available at `http://localhost:9090`
+
 ### Stop Everything
 
 ```powershell
+# --- Pipeline ---
 # Ctrl+C in Spark terminal
 # Ctrl+C in Producer terminal
 docker-compose down
 cd ../terraform-aws
 terraform destroy   # Important — RDS costs money!
+
+# --- MLOps ---
+# Ctrl+C in Grafana Port-Forward terminal
+# Ctrl+C in Prometheus Port-Forward terminal
+# Ctrl+C in minikube service terminal
+minikube stop
 ```
 
 ---
@@ -157,5 +234,6 @@ terraform destroy   # Important — RDS costs money!
 
 - [x] Phase 1 — AWS infrastructure (EC2, S3, RDS, IAM, Terraform)
 - [x] Phase 2 — Streaming pipeline (Kafka, Spark, PostgreSQL, dbt)
-- [ ] Phase 3 — MLOps (Anomaly detection with IsolationForest, FastAPI model serving, MLflow, Kubernetes, Prometheus + Grafana, GitHub Actions CI/CD)
+- [x] Phase 3 — MLOps (IsolationForest anomaly detection, FastAPI model serving, MLflow Model Registry, Kubernetes, Prometheus + Grafana)
+- [ ] Phase 3 — GitHub Actions CI/CD (coming)
 - [ ] Phase 4 — Demo dashboard (Streamlit) and full documentation

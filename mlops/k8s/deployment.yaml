@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rigwatch-api
+  labels:
+    app: rigwatch-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rigwatch-api
+  template:
+    metadata:
+      labels:
+        app: rigwatch-api
+    spec:
+      containers:
+        - name: rigwatch-api
+          image: rigwatch-api:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20

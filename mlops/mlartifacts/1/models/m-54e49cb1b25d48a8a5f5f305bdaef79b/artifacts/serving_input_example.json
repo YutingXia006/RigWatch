@@ -1,0 +1,20 @@
+{
+  "dataframe_split": {
+    "columns": [
+      "cpu_package_temp",
+      "cpu_total_load",
+      "gpu_temperature",
+      "gpu_utilization",
+      "physical_memory_load"
+    ],
+    "data": [
+      [
+        74.0,
+        15.92,
+        43.0,
+        19.0,
+        55.1
+      ]
+    ]
+  }
+}

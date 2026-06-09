@@ -1,0 +1,12 @@
+{
+  "features": [
+    "cpu_package_temp",
+    "cpu_total_load",
+    "gpu_temperature",
+    "gpu_utilization",
+    "physical_memory_load"
+  ],
+  "contamination": 0.05,
+  "trained_at": "2026-06-05T11:20:36.523683",
+  "n_samples": 2000
+}
